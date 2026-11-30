@@ -46,7 +46,10 @@ function main(config) {
   config.rules = [
     'RULE-SET,CustomReject,REJECT',
     'RULE-SET,CustomDirect,DIRECT',
+    'DOMAIN,api.raft.build,DIRECT',
     'RULE-SET,Lan,DIRECT',
+    'AND,((PROCESS-NAME,cloudflared),(DST-PORT,7844)),代理出口',
+    'DOMAIN-SUFFIX,argotunnel.com,代理出口',
     'RULE-SET,OpenAI,代理出口',
     'RULE-SET,Direct,DIRECT',
     'RULE-SET,Advertising,广告拦截',
